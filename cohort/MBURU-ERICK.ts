@@ -1,21 +1,23 @@
 interface CohortMember {
   name: string;
-  githubUsername: string;
   location: string;
-  interests: string[];
-  goal: string;
+  goals: string[];
+  githubUrl?: string;
 }
 
-const member: CohortMember = {
+const me: CohortMember = {
   name: "Erick Mburu",
-  githubUsername: "MBURU-ERICK",
   location: "Kenya",
-  interests: ["TypeScript", "Software Engineering", "Problem Solving"],
-  goal: "Become a highly skilled full-stack software engineer",
+  goals: [
+    "Become a skilled full-stack software engineer",
+    "Build secure and scalable web applications"
+  ],
+  githubUrl: "https://github.com/MBURU-ERICK",
 };
 
 function introduce(member: CohortMember): string {
-  return `Hi, I am ${member.name} (@${member.githubUsername}) from ${member.location}, interested in ${member.interests.join(", ")} and my goal is to ${member.goal.toLowerCase()}.`;
+  const goalList = member.goals.join(" and ");
+  return `I'm ${member.name} from ${member.location}. I want to ${goalList}.`;
 }
 
-console.log(introduce(member));
+console.log(introduce(me));
